@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAIBA — Contemporary Fashion & Luxury Atelier</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FAF8F5',
+            stone: '#F1ECE4',
+            sand: '#E4DDD2',
+            charcoal: '#1A1918',
+            muted: '#6B665F',
+            bronze: '#9A7B56',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #FAF8F5;
+      color: #1A1918;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle editorial image zoom on hover */
+    .editorial-img-wrap {
+      overflow: hidden;
+      background-color: #EFEAE2;
+    }
+
+    .editorial-img-wrap img {
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .group:hover .editorial-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    /* Clean scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CFC7BA;
+    }
+  </style>
+</head>
+<body class="selection:bg-charcoal selection:text-ivory">
+
+  <!-- =========================================================
+       ANNOUNCEMENT BAR (Authentic Luxury E-Commerce Top Strip)
+  ========================================================= -->
+  <div class="bg-charcoal text-ivory text-[11px] tracking-[0.2em] uppercase text-center py-2.5 px-4">
+    Autumn / Winter ’26 Capsule — Complimentary Express Delivery Across Pakistan & Worldwide
+  </div>
+
+  <!-- =========================================================
+       MINIMAL EDITORIAL NAVIGATION HEADER
+  ========================================================= -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-charcoal/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-10 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Left Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-[11px] uppercase tracking-[0.22em] font-medium text-muted">
+        <a href="#new-arrivals" class="text-charcoal hover:text-bronze transition">New Arrivals</a>
+        <a href="#editorial" class="hover:text-charcoal transition">Editorial</a>
+        <a href="#craftsmanship" class="hover:text-charcoal transition">Atelier</a>
+        <a href="#story" class="hover:text-charcoal transition">About</a>
+      </nav>
+
+      <!-- Center Brand Wordmark -->
+      <a href="#" class="font-serif text-3xl sm:text-4xl tracking-[0.3em] font-semibold text-charcoal uppercase">
+        LAIBA
+      </a>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-5">
+        <button onclick="openSavedToast()" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-muted hover:text-charcoal transition cursor-pointer">
+          <span>Saved</span>
+          <span id="wishCount" class="text-charcoal font-semibold">(0)</span>
+        </button>
+
+        <button onclick="toggleCartDrawer(true)" class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] font-medium text-charcoal border border-charcoal/25 px-4 py-2 hover:bg-charcoal hover:text-ivory transition cursor-pointer">
+          <span>Shopping Bag</span>
+          <span id="cartCount" class="font-semibold">(0)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO CAMPAIGN BANNER (Clean Studio Editorial Split)
+  ========================================================= -->
+  <section class="border-b border-charcoal/10 bg-stone">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 min-h-[78vh]">
+      <!-- Left Editorial Copy -->
+      <div class="lg:col-span-5 flex flex-col justify-between p-8 sm:p-14 lg:p-16 border-b lg:border-b-0 lg:border-r border-charcoal/10">
+        <div class="text-[11px] uppercase tracking-[0.26em] text-bronze font-medium">
+          LAIBA — Creative Direction by Laiba Anwar
+        </div>
+
+        <div class="my-10 lg:my-0 space-y-6">
+          <h1 class="font-serif text-4xl sm:text-6xl leading-[1.06] font-normal text-charcoal">
+            Quiet Luxury, <br />
+            <span class="italic font-normal text-bronze">Architectural</span> Form.
+          </h1>
+          <p class="text-sm text-muted leading-relaxed max-w-md font-light">
+            A modern ready-to-wear and eveningwear house defined by bias-cut mulberry silks, structured wool tailoring, and understated neutral palettes.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a href="#new-arrivals" class="px-8 py-3.5 bg-charcoal text-ivory text-[11px] uppercase tracking-[0.22em] font-medium hover:bg-bronze transition">
+              Explore Collection
+            </a>
+            <a href="#editorial" class="px-6 py-3.5 border border-charcoal/25 text-charcoal text-[11px] uppercase tracking-[0.22em] font-medium hover:border-charcoal transition">
+              View Campaign
+            </a>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-muted pt-4 border-t border-charcoal/10">
+          <span>Collection 04 / Autumn ’26</span>
+          <span>Lahore • London</span>
+        </div>
+      </div>
+
+      <!-- Right Studio Campaign Photography -->
+      <div class="lg:col-span-7 relative min-h-[420px] sm:min-h-[540px] editorial-img-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=85"
+          alt="LAIBA Autumn Winter Editorial Tailoring"
+          onerror="this.src='https://placehold.co/1200x900/EAE3D8/1A1918?text=LAIBA+AW26+CAMPAIGN'"
+          class="w-full h-full object-cover object-center"
+        />
+        <div class="absolute bottom-6 left-6 right-6 sm:left-10 sm:right-10 flex items-end justify-between bg-ivory/90 backdrop-blur-sm px-5 py-4 border border-charcoal/10">
+          <div>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-bronze block">Campaign Look 01</span>
+            <p class="font-serif text-lg sm:text-xl text-charcoal">The Structured Wool Trench & Silk Slip</p>
+          </div>
+          <a href="#new-arrivals" class="text-[11px] uppercase tracking-[0.2em] font-medium text-charcoal underline underline-offset-4 hover:text-bronze transition">
+            Shop Look
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BRAND PILLARS (Clean Editorial Grid)
+  ========================================================= -->
+  <section id="craftsmanship" class="border-b border-charcoal/10 bg-ivory">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-charcoal/10">
+      <div class="p-8 sm:p-12 space-y-3">
+        <span class="text-[11px] font-mono text-bronze tracking-widest">01</span>
+        <h3 class="font-serif text-2xl text-charcoal">Natural Heritage Fabrics</h3>
+        <p class="text-xs sm:text-sm text-muted leading-relaxed font-light">
+          Crafted exclusively from 22-momme mulberry silk, raw organic linen, and breathable virgin wool suiting.
+        </p>
+      </div>
+
+      <div class="p-8 sm:p-12 space-y-3">
+        <span class="text-[11px] font-mono text-bronze tracking-widest">02</span>
+        <h3 class="font-serif text-2xl text-charcoal">Small-Batch Tailoring</h3>
+        <p class="text-xs sm:text-sm text-muted leading-relaxed font-light">
+          Every garment is pattern-cut and hand-finished in limited runs to ensure precision fit and zero deadstock waste.
+        </p>
+      </div>
+
+      <div class="p-8 sm:p-12 space-y-3">
+        <span class="text-[11px] font-mono text-bronze tracking-widest">03</span>
+        <h3 class="font-serif text-2xl text-charcoal">Worldwide Concierge</h3>
+        <p class="text-xs sm:text-sm text-muted leading-relaxed font-light">
+          Complimentary express shipping, custom hem adjustments, and 14-day effortless returns on all atelier pieces.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SHOP THE COLLECTION (Real Studio Fashion Photography)
+  ========================================================= -->
+  <section id="new-arrivals" class="py-16 sm:py-24 px-5 sm:px-10 max-w-7xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 border-b border-charcoal/10">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.24em] text-bronze block mb-2">Ready-To-Wear</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-normal text-charcoal">Autumn / Winter ’26</h2>
+      </div>
+
+      <!-- Minimal Filter Tabs -->
+      <div class="flex flex-wrap gap-6 text-[11px] uppercase tracking-[0.2em]">
+        <button onclick="filterProducts('all', this)" class="filter-tab text-charcoal font-semibold border-b border-charcoal pb-1 cursor-pointer">
+          All (8)
+        </button>
+        <button onclick="filterProducts('outerwear', this)" class="filter-tab text-muted hover:text-charcoal pb-1 transition cursor-pointer">
+          Outerwear
+        </button>
+        <button onclick="filterProducts('dresses', this)" class="filter-tab text-muted hover:text-charcoal pb-1 transition cursor-pointer">
+          Dresses
+        </button>
+        <button onclick="filterProducts('accessories', this)" class="filter-tab text-muted hover:text-charcoal pb-1 transition cursor-pointer">
+          Leather Goods
+        </button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+      <!-- Populated via JS -->
+    </div>
+  </section>
+
+  <!-- =========================================================
+       EDITORIAL FEATURE SPLIT (Matching High-Fashion Lookbooks)
+  ========================================================= -->
+  <section id="editorial" class="border-y border-charcoal/10 bg-stone">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 items-center">
+      <div class="lg:col-span-6 editorial-img-wrap h-[440px] sm:h-[600px]">
+        <img
+          src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85"
+          alt="LAIBA Editorial Lookbook"
+          onerror="this.src='https://placehold.co/900x1100/E5DDD0/1A1918?text=LAIBA+LOOKBOOK'"
+          class="w-full h-full object-cover object-top"
+        />
+      </div>
+
+      <div class="lg:col-span-6 p-8 sm:p-16 lg:p-20 space-y-6">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-bronze font-medium block">
+          ATELIER MONOGRAPH
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl leading-tight font-normal text-charcoal">
+          Designed for Effortless Longevity.
+        </h2>
+        <p class="text-sm text-muted leading-relaxed font-light max-w-lg">
+          Founded by <strong class="text-charcoal font-medium">Laiba Anwar</strong>, the LAIBA house bridges architectural minimalism with fluid evening draping. Each silhouette is designed to live beyond seasonal trends—anchoring a refined, modern wardrobe.
+        </p>
+        <div class="pt-2">
+          <button onclick="openQuickView('champagne-slip')" class="px-7 py-3.5 border border-charcoal text-charcoal text-[11px] uppercase tracking-[0.22em] font-medium hover:bg-charcoal hover:text-ivory transition cursor-pointer">
+            Inspect Signature Piece
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CLEAN LUXURY FOOTER
+  ========================================================= -->
+  <footer id="story" class="bg-ivory pt-16 pb-10 px-5 sm:px-10">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-10 pb-14 border-b border-charcoal/10">
+      <div class="md:col-span-5 space-y-4">
+        <span class="font-serif text-3xl tracking-[0.3em] font-semibold text-charcoal uppercase block">
+          LAIBA
+        </span>
+        <p class="text-xs sm:text-sm text-muted leading-relaxed max-w-sm font-light">
+          Contemporary womenswear, evening silk silhouettes, and tailored outerwear. Creative Direction by <strong class="text-charcoal font-medium">Laiba Anwar</strong>.
+        </p>
+      </div>
+
+      <div class="md:col-span-3 space-y-2.5 text-xs">
+        <h4 class="uppercase tracking-[0.2em] font-semibold text-charcoal mb-3">Client Services</h4>
+        <a href="#new-arrivals" class="block text-muted hover:text-charcoal transition">Size & Fit Guide</a>
+        <a href="#craftsmanship" class="block text-muted hover:text-charcoal transition">Shipping & Returns</a>
+        <a href="#editorial" class="block text-muted hover:text-charcoal transition">Atelier Appointments</a>
+        <a href="#story" class="block text-muted hover:text-charcoal transition">Garment Care</a>
+      </div>
+
+      <div class="md:col-span-4 space-y-3">
+        <h4 class="text-xs uppercase tracking-[0.2em] font-semibold text-charcoal">Private Client List</h4>
+        <p class="text-xs text-muted font-light leading-relaxed">
+          Subscribe for private lookbook previews and seasonal trunk show invitations.
+        </p>
+        <form onsubmit="handleNewsletter(event)" class="flex border-b border-charcoal pb-1.5 pt-2">
+          <input type="email" required placeholder="Email address" class="w-full bg-transparent text-xs text-charcoal placeholder-muted focus:outline-none" />
+          <button type="submit" class="text-[11px] uppercase tracking-[0.2em] font-semibold text-charcoal hover:text-bronze transition cursor-pointer shrink-0">
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-muted">
+      <span>© 2026 LAIBA. All Rights Reserved.</span>
+      <span class="uppercase tracking-[0.18em]">Laiba Anwar — Brand Direction</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       PRODUCT QUICK-VIEW MODAL (With Size Selection)
+  ========================================================= -->
+  <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/50 backdrop-blur-xs">
+    <div class="bg-ivory max-w-3xl w-full border border-charcoal/15 shadow-2xl grid md:grid-cols-2 overflow-hidden relative">
+      <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 bg-ivory/90 border border-charcoal/15 flex items-center justify-center text-charcoal hover:bg-charcoal hover:text-ivory transition cursor-pointer">
+        ✕
+      </button>
+
+      <div class="bg-stone h-80 md:h-auto">
+        <img id="qvImage" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="p-7 sm:p-10 flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <span id="qvTag" class="text-[10px] uppercase tracking-[0.24em] text-bronze font-medium block"></span>
+          <h3 id="qvTitle" class="font-serif text-3xl text-charcoal leading-tight"></h3>
+          <p id="qvPrice" class="text-sm font-medium text-charcoal"></p>
+          <p id="qvDesc" class="text-xs text-muted leading-relaxed font-light pt-2"></p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-muted block mb-2">Select Size</span>
+            <div class="grid grid-cols-4 gap-2" id="sizeSelector">
+              <button type="button" onclick="selectSize(this, 'XS')" class="size-btn py-2 border border-charcoal/20 text-xs hover:border-charcoal cursor-pointer">XS</button>
+              <button type="button" onclick="selectSize(this, 'S')" class="size-btn py-2 border border-charcoal bg-charcoal text-ivory text-xs cursor-pointer">S</button>
+              <button type="button" onclick="selectSize(this, 'M')" class="size-btn py-2 border border-charcoal/20 text-xs hover:border-charcoal cursor-pointer">M</button>
+              <button type="button" onclick="selectSize(this, 'L')" class="size-btn py-2 border border-charcoal/20 text-xs hover:border-charcoal cursor-pointer">L</button>
+            </div>
+          </div>
+
+          <button id="qvAddBtn" class="w-full py-3.5 bg-charcoal text-ivory text-[11px] uppercase tracking-[0.22em] font-medium hover:bg-bronze transition cursor-pointer">
+            Add to Shopping Bag
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SHOPPING BAG SLIDE-OVER DRAWER
+  ========================================================= -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-charcoal/45 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-ivory border-l border-charcoal/15 flex flex-col justify-between p-6 sm:p-8 shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between border-b border-charcoal/10 pb-4">
+          <h3 class="font-serif text-2xl text-charcoal">Shopping Bag</h3>
+          <button onclick="toggleCartDrawer(false)" class="text-sm text-muted hover:text-charcoal cursor-pointer">Close</button>
+        </div>
+
+        <div id="cartItemsContainer" class="mt-6 space-y-4 max-h-[62vh] overflow-y-auto pr-1">
+          <p class="text-xs text-muted text-center py-14">Your shopping bag is currently empty.</p>
+        </div>
+      </div>
+
+      <div class="border-t border-charcoal/10 pt-5 space-y-4">
+        <div class="flex items-center justify-between text-xs uppercase tracking-[0.18em]">
+          <span class="text-muted">Estimated Total</span>
+          <span id="cartSubtotal" class="font-semibold text-charcoal text-sm">$0.00</span>
+        </div>
+        <button onclick="checkoutOrder()" class="w-full py-3.5 bg-charcoal text-ivory text-[11px] uppercase tracking-[0.22em] font-medium hover:bg-bronze transition cursor-pointer">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINIMAL EDITORIAL NOTIFICATION BAR -->
+  <div id="toastBox" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-charcoal text-ivory px-5 py-3 text-xs tracking-wide shadow-xl border border-ivory/15">
+      <span id="toastMessage">Added to shopping bag</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       AUTHENTIC STOREFRONT LOGIC
+  ========================================================= -->
+  <script>
+    const products = [
+      {
+        id: 'noir-blazer',
+        name: 'Noir Double-Breasted Wool Blazer',
+        category: 'outerwear',
+        tag: 'Signature Tailoring',
+        price: 220,
+        fabric: '100% Italian Virgin Wool • Silk Lining',
+        desc: 'Sharp peak lapels and a subtly cinched waist give this double-breasted blazer an authoritative yet effortless drape.',
+        image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 'champagne-slip',
+        name: 'Champagne Bias-Cut Silk Gown',
+        category: 'dresses',
+        tag: 'Evening Atelier',
+        price: 265,
+        fabric: '22-Momme Mulberry Charmeuse Silk',
+        desc: 'Cut on a true 45-degree bias for fluid movement, featuring a softly draped cowl neckline and delicate rouleau straps.',
+        image: 'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 'taupe-trench',
+        name: 'Sandstone Belted Trench Coat',
+        category: 'outerwear',
+        tag: 'Autumn / Winter ’26',
+        price: 290,
+        fabric: 'Water-Resistant Brushed Cotton Gabardine',
+        desc: 'An architectural full-length trench with storm flaps, horn buttons, and a removable waist tie.',
+        image: 'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 'ivory-midi',
+        name: 'Ivory Pleated Satin Midi Dress',
+        category: 'dresses',
+        tag: 'Limited Capsule',
+        price: 210,
+        fabric: 'Heavyweight Japanese Matte Satin',
+        desc: 'Clean sleeveless bodice paired with knife-pleated movement that transitions seamlessly from day to evening.',
+        image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 'espresso-tote',
+        name: 'Laiba Structured Saddle Tote',
+        category: 'accessories',
+        tag: 'Leather Goods',
+        price: 185,
+        fabric: 'Full-Grain Vegetable-Tanned Calfskin',
+        desc: 'Hand-stitched edges, brushed brass hardware, and a suede-lined interior sized for daily essentials.',
+        image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 'camel-coat',
+        name: 'Warm Camel Wrap Overcoat',
+        category: 'outerwear',
+        tag: 'Bestseller',
+        price: 310,
+        fabric: 'Double-Faced Wool & Cashmere Blend',
+        desc: 'Unlined hand-finished seams create a weightless, enveloping silhouette ideal for layered dressing.',
+        image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 'silk-blouse',
+        name: 'Oatmeal Draped Silk Column Dress',
+        category: 'dresses',
+        tag: 'New Arrival',
+        price: 235,
+        fabric: '100% Pure Crepe de Chine',
+        desc: 'Understated column cut with subtle side-seam gathers and an elongated ankle-grazing hem.',
+        image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 'clutch-bag',
+        name: 'Minimalist Leather Envelope Clutch',
+        category: 'accessories',
+        tag: 'Evening',
+        price: 140,
+        fabric: 'Smooth Nappa Leather • Magnetic Clasp',
+        desc: 'Refined geometric profile finished with a discreet blind-embossed LAIBA monogram.',
+        image: 'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=900&q=85'
+      }
+    ];
+
+    let cart = [];
+    let wishlist = new Set();
+    let activeFilter = 'all';
+    let selectedSize = 'S';
+
+    function renderProducts(filter = activeFilter) {
+      activeFilter = filter;
+      const grid = document.getElementById('productGrid');
+      const list = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+      grid.innerHTML = list.map(item => {
+        const saved = wishlist.has(item.id);
+        return `
+          <article class="group flex flex-col justify-between">
+            <div>
+              <div class="relative editorial-img-wrap aspect-[3/4] mb-4">
+                <img
+                  src="${item.image}"
+                  alt="${item.name}"
+                  onerror="this.src='https://placehold.co/600x800/EAE3D8/1A1918?text=${encodeURIComponent(item.name)}'"
+                  onclick="openQuickView('${item.id}')"
+                  class="w-full h-full object-cover cursor-pointer"
+                />
+                <button
+                  onclick="toggleWishlist('${item.id}')"
+                  class="absolute top-3 right-3 w-8 h-8 bg-ivory/90 backdrop-blur-xs flex items-center justify-center text-charcoal hover:bg-charcoal hover:text-ivory transition cursor-pointer"
+                  title="Save item"
+                >
+                  <span class="text-xs">${saved ? '♥' : '♡'}</span>
+                </button>
+                <button
+                  onclick="openQuickView('${item.id}')"
+                  class="absolute bottom-0 inset-x-0 bg-ivory/95 text-charcoal text-[10px] uppercase tracking-[0.22em] font-medium py-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border-t border-charcoal/10 cursor-pointer"
+                >
+                  Quick View
+                </button>
+              </div>
+
+              <span class="text-[10px] uppercase tracking-[0.2em] text-bronze block">${item.tag}</span>
+              <h3 onclick="openQuickView('${item.id}')" class="font-serif text-xl text-charcoal mt-1 cursor-pointer hover:text-bronze transition">
+                ${item.name}
+              </h3>
+              <p class="text-xs text-muted mt-0.5 font-light">${item.fabric}</p>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-charcoal/10 flex items-center justify-between">
+              <span class="text-xs font-medium text-charcoal">$${item.price}.00</span>
+              <button onclick="addToCart('${item.id}', 'S')" class="text-[11px] uppercase tracking-[0.18em] font-medium text-charcoal underline underline-offset-4 hover:text-bronze transition cursor-pointer">
+                + Add to Bag
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterProducts(category, btn) {
+      document.querySelectorAll('.filter-tab').forEach(el => {
+        el.classList.remove('text-charcoal', 'font-semibold', 'border-b', 'border-charcoal');
+        el.classList.add('text-muted');
+      });
+      btn.classList.add('text-charcoal', 'font-semibold', 'border-b', 'border-charcoal');
+      btn.classList.remove('text-muted');
+      renderProducts(category);
+    }
+
+    function openQuickView(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+      selectedSize = 'S';
+
+      document.getElementById('qvImage').src = item.image;
+      document.getElementById('qvTag').textContent = item.tag;
+      document.getElementById('qvTitle').textContent = item.name;
+      document.getElementById('qvPrice').textContent = `$${item.price}.00 USD — ${item.fabric}`;
+      document.getElementById('qvDesc').textContent = item.desc;
+
+      document.querySelectorAll('.size-btn').forEach(b => {
+        b.classList.remove('border-charcoal', 'bg-charcoal', 'text-ivory');
+        b.classList.add('border-charcoal/20');
+        if (b.textContent === 'S') {
+          b.classList.add('border-charcoal', 'bg-charcoal', 'text-ivory');
+        }
+      });
+
+      document.getElementById('qvAddBtn').onclick = () => {
+        addToCart(item.id, selectedSize);
+        closeQuickView();
+      };
+
+      const modal = document.getElementById('quickViewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById('quickViewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function selectSize(btn, size) {
+      selectedSize = size;
+      document.querySelectorAll('.size-btn').forEach(b => {
+        b.classList.remove('border-charcoal', 'bg-charcoal', 'text-ivory');
+        b.classList.add('border-charcoal/20');
+      });
+      btn.classList.add('border-charcoal', 'bg-charcoal', 'text-ivory');
+      btn.classList.remove('border-charcoal/20');
+    }
+
+    function toggleWishlist(id) {
+      if (wishlist.has(id)) {
+        wishlist.delete(id);
+        showToast('Removed from saved pieces');
+      } else {
+        wishlist.add(id);
+        showToast('Saved to wishlist');
+      }
+      document.getElementById('wishCount').textContent = `(${wishlist.size})`;
+      renderProducts();
+    }
+
+    function openSavedToast() {
+      showToast(wishlist.size > 0 ? `You have ${wishlist.size} saved item(s).` : 'Click ♡ on any garment to save it.');
+    }
+
+    function addToCart(id, size = 'S') {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+
+      const key = `${id}-${size}`;
+      const existing = cart.find(c => c.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, key, size, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`${item.name} (Size ${size}) added to bag`);
+    }
+
+    function removeFromCart(key) {
+      cart = cart.filter(c => c.key !== key);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      document.getElementById('cartCount').textContent = `(${count})`;
+      document.getElementById('cartSubtotal').textContent = `$${total}.00`;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-xs text-muted text-center py-14">Your shopping bag is currently empty.</p>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex gap-4 pb-4 border-b border-charcoal/10">
+          <img src="${item.image}" alt="${item.name}" class="w-16 h-20 object-cover bg-stone shrink-0" />
+          <div class="flex-1">
+            <h4 class="font-serif text-base text-charcoal leading-snug">${item.name}</h4>
+            <p class="text-[11px] text-muted mt-0.5">Size: ${item.size} • Qty: ${item.qty}</p>
+            <div class="flex items-center justify-between mt-2">
+              <span class="text-xs font-medium text-charcoal">$${item.price * item.qty}.00</span>
+              <button onclick="removeFromCart('${item.key}')" class="text-[11px] text-muted underline hover:text-charcoal cursor-pointer">
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cartDrawer');
+      drawer.classList.toggle('hidden', !open);
+    }
+
+    function checkoutOrder() {
+      if (cart.length === 0) {
+        showToast('Your shopping bag is empty.');
+        return;
+      }
+      cart = [];
+      updateCartUI();
+      toggleCartDrawer(false);
+      showToast('Order received. Thank you for shopping with LAIBA.');
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      showToast('Thank you for joining the LAIBA Private Client List.');
+      e.target.reset();
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMessage').textContent = msg;
+      box.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    window.onload = function () {
+      renderProducts('all');
+    };
+  </script>
+</body>
+</html>
